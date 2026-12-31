@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ee">
+  <meta name="description" content="Постільна білизна для затишного дому. Обирайте комплекти та створюйте свій простір для відпочинку.">
+  <title>Постільна білизна — затишок починається тут</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="store-config.js" defer></script>
+  <script src="products.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="topline">Твій затишок починається з простих речей <span>✳</span> Доставка по Україні</div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="На головну">
+      <span class="brand-mark">пб</span>
+      <span class="brand-name">постільна <b>білизна</b></span>
+    </a>
+    <nav class="main-nav" aria-label="Головна навігація">
+      <a href="#catalog">Каталог</a>
+      <a href="#about">Про нас</a>
+      <a href="#delivery">Доставка й оплата</a>
+      <a href="#contacts">Контакти</a>
+    </nav>
+    <div class="header-actions">
+      <label class="search-box" aria-label="Пошук товарів">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+        <input id="searchInput" type="search" placeholder="Знайти товар" autocomplete="off">
+      </label>
+      <button class="cart-trigger" id="cartTrigger" type="button" aria-label="Відкрити кошик">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 11.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L21 8H6"></path><circle cx="9.5" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
+        <span>Кошик</span><i id="cartCount">0</i>
+      </button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Відкрити меню" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> ДІМ, У ЯКОМУ ДОБРЕ</p>
+        <h1>Затишок<br>починається <em>тут.</em></h1>
+        <p class="hero-text">М’які тканини, спокійні кольори й маленькі щоденні радощі. Обирай постіль, у яку хочеться повертатися.</p>
+        <a class="button button-dark" href="#catalog">Переглянути каталог <span>↗</span></a>
+        <div class="hero-note"><span class="note-star">✳</span><span>Твій простір.<br><b>Твій відпочинок.</b></span></div>
+      </div>
+      <div class="hero-visual" aria-label="Декоративна ілюстрація затишного ліжка" role="img">
+        <div class="visual-sun"></div><div class="visual-vase"></div><div class="visual-bed">
+          <div class="headboard"></div><div class="pillow pillow-one"></div><div class="pillow pillow-two"></div><div class="duvet"></div><div class="throw"></div>
+        </div>
+        <div class="visual-caption"><span>01 / 04</span><span>slow mornings</span></div>
+        <div class="visual-stamp">SWEET<br>DREAMS<br><small>✳</small></div>
+      </div>
+      <div class="hero-bottomline"><span>ЯКІСТЬ, ЯКУ ВІДЧУВАЄШ</span><span>♡</span><span>ДЕТАЛІ, ЩО СТВОРЮЮТЬ НАСТРІЙ</span></div>
+    </section>
+
+    <section class="benefits wrap" aria-label="Переваги магазину">
+      <div class="benefit"><span class="benefit-icon">✳</span><div><b>Комфорт щодня</b><small>Для солодкого сну й відпочинку</small></div></div>
+      <div class="benefit"><span class="benefit-icon">⌂</span><div><b>Затишок у деталях</b><small>Текстиль, що доповнює твій дім</small></div></div>
+      <div class="benefit"><span class="benefit-icon">♡</span><div><b>Турбота про тебе</b><small>Допоможемо з вибором</small></div></div>
+    </section>
+
+    <section class="catalog-section" id="catalog">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow"><span></span> ОБИРАЙ СВОЄ</p><h2>Каталог <em>товарів</em></h2></div>
+          <p class="section-intro">Речі, з яких складається улюблений дім.<br>Знайди те, що пасує саме тобі.</p>
+        </div>
+        <div class="catalog-toolbar">
+          <div class="filter-list" id="categoryFilters" aria-label="Фільтр категорій"></div>
+          <span class="product-count" id="productCount"></span>
+        </div>
+        <div class="product-grid" id="productGrid" aria-live="polite"></div>
+        <div class="empty-state" id="emptyState" hidden>
+          <span>⌕</span><h3>Нічого не знайшли</h3><p>Спробуй змінити пошуковий запит або категорію.</p>
+          <button class="text-button" id="resetFilters" type="button">Показати всі товари ↗</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-section" id="about">
+      <div class="wrap quote-inner">
+        <span class="quote-mark">“</span>
+        <p>Дім — це не просто місце.<br>Це відчуття, з яким ти <em>засинаєш і прокидаєшся.</em></p>
+        <span class="quote-sign">ПОСТІЛЬНА БІЛИЗНА · З ТУРБОТОЮ ПРО ЗАТИШОК</span>
+      </div>
+    </section>
+
+    <section class="info-section wrap" id="delivery">
+      <div class="info-title"><p class="eyebrow"><span></span> ПРОСТО ТА ЗРУЧНО</p><h2>Як усе <em>працює</em></h2><p>Зробити замовлення легко — ми подбали про зрозумілий процес.</p></div>
+      <div class="steps">
+        <article class="step"><span>01</span><div><h3>Обирай</h3><p>Додай у кошик товари, які тобі сподобалися.</p></div><b>↗</b></article>
+        <article class="step"><span>02</span><div><h3>Замовляй</h3><p>Залиш контактні дані та зручний спосіб доставки.</p></div><b>↗</b></article>
+        <article class="step"><span>03</span><div><h3>Насолоджуйся</h3><p>Підтвердимо деталі й допоможемо з отриманням замовлення.</p></div><b>♡</b></article>
+      </div>
+    </section>
+
+    <section class="contact-band" id="contacts">
+      <div class="wrap contact-inner">
+        <div><p class="eyebrow"><span></span> МИ НА ЗВ’ЯЗКУ</p><h2>Є запитання?<br><em>Напиши нам.</em></h2></div>
+        <div class="contact-right"><p>Допоможемо підібрати розмір, тканину чи комплект. Будемо раді допомогти.</p><a class="contact-link" id="contactLink" href="mailto:hello@example.com">Зв’язатися з нами <span>↗</span></a><small id="contactDetails">Контакти магазину можна додати в налаштуваннях.</small></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-top"><a class="brand footer-brand" href="#top"><span class="brand-mark">пб</span><span class="brand-name">постільна <b>білизна</b></span></a><p>Більше затишку — у кожному дні.</p><a href="#top" class="to-top">На початок ↑</a></div>
+    <div class="wrap footer-bottom"><span>© <span id="year"></span> Постільна білизна</span><span>Зроблено з турботою ✳</span></div>
+  </footer>
+
+  <div class="scrim" id="scrim"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Кошик" aria-hidden="true">
+    <div class="drawer-header"><div><p class="eyebrow">ТВОЇ ПОКУПКИ</p><h2>Кошик <em id="drawerCount">(0)</em></h2></div><button class="icon-button" id="closeCart" type="button" aria-label="Закрити кошик">×</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-empty" id="cartEmpty"><span>♡</span><h3>Тут поки порожньо</h3><p>Обери щось затишне для свого дому.</p><button class="button button-dark" id="continueShopping" type="button">До каталогу ↗</button></div>
+    <div class="drawer-footer" id="drawerFooter" hidden><div class="subtotal"><span>Попередня сума</span><b id="cartSubtotal">Уточнюється</b></div><p>Остаточну вартість підтвердимо під час обробки замовлення.</p><button class="button button-dark button-full" id="checkoutTrigger" type="button">Оформити замовлення <span>↗</span></button></div>
+  </aside>
+
+  <div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header"><div><p class="eyebrow">ЩЕ ТРІШКИ — І ГОТОВО</p><h2 id="checkoutTitle">Оформлення <em>замовлення</em></h2></div><button class="icon-button" id="closeCheckout" type="button" aria-label="Закрити">×</button></div>
+      <form id="checkoutForm" class="checkout-form">
+        <label>Твоє ім’я<input name="name" type="text" placeholder="Як до тебе звертатися?" required maxlength="80"></label>
+        <label>Номер телефону<input name="phone" type="tel" placeholder="+380 __ ___ __ __" required maxlength="30"></label>
+        <div class="form-row"><label>Місто<input name="city" type="text" placeholder="Місто" required maxlength="80"></label><label>Доставка<select name="delivery"><option>Нова пошта</option><option>Укрпошта</option><option>Самовивіз / домовимось</option></select></label></div>
+        <label>Відділення або адреса<input name="address" type="text" placeholder="Номер відділення / адреса" maxlength="140"></label>
+        <label>Коментар<textarea name="comment" rows="2" placeholder="Розмір, побажання або питання" maxlength="500"></textarea></label>
+        <div class="form-hint">Надсилаючи замовлення, ти погоджуєшся, що магазин зв’яжеться з тобою для підтвердження деталей.</div>
+        <button class="button button-dark button-full" type="submit">Підготувати замовлення <span>↗</span></button>
+      </form>
+      <div class="order-result" id="orderResult" hidden><div class="result-icon">✓</div><h3>Замовлення підготовлено!</h3><p id="resultText">Скопіюй його та надішли магазину.</p><pre id="orderText"></pre><button class="button button-dark button-full" id="copyOrder" type="button">Скопіювати замовлення</button><button class="text-button result-back" id="backToForm" type="button">Повернутися до форми</button></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
