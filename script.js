@@ -124,20 +124,55 @@
       `Коментар: ${formData.get('comment') || 'немає'}`
     ].join('\n');
   }
+  function buildOrderPayload(formData) {
+    return {
+      name: String(formData.get('name') || '').trim(),
+      phone: String(formData.get('phone') || '').trim(),
+      city: String(formData.get('city') || '').trim(),
+      delivery: String(formData.get('delivery') || '').trim(),
+      address: String(formData.get('address') || '').trim(),
+      comment: String(formData.get('comment') || '').trim(),
+      website: String(formData.get('website') || '').trim(),
+      items: cartRows().map(({product:p, qty}) => ({
+        name: p.name,
+        size: p.size || '',
+        quantity: qty,
+        price: Number.isFinite(Number(p.price)) && Number(p.price) > 0 ? Number(p.price) : null
+      }))
+    };
+  }
   async function submitOrder(event) {
     event.preventDefault();
     if (!cartRows().length) { showToast('Кошик порожній'); return; }
     const formData = new FormData(els.form);
     const text = buildOrder(formData);
-    els.orderText.textContent = text;
-    els.form.hidden = true; els.result.hidden = false;
-    const phone = String(config.whatsapp || '').replace(/\D/g, '');
-    if (phone.length >= 10) {
-      const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
-      window.open(url, '_blank', 'noopener');
-      $('#resultText').textContent = 'Відкриваємо WhatsApp із готовим текстом замовлення. Перевір його та натисни «Надіслати».';
-    } else {
-      $('#resultText').textContent = 'Номер WhatsApp ще не додано в store-config.js. Скопіюй текст нижче та надішли його магазину.';
+    const payload = buildOrderPayload(formData);
+    const button = $('#submitOrderButton');
+    const originalButtonText = button.innerHTML;
+    button.disabled = true;
+    button.textContent = 'Надсилаємо в Telegram…';
+    try {
+      const response = await fetch('/.netlify/functions/send-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.ok) throw new Error(result.error || 'Не вдалося надіслати замовлення.');
+      els.orderText.textContent = text;
+      $('#orderResultTitle').textContent = 'Замовлення відправлено!';
+      $('#resultText').textContent = 'Готово! Замовлення надіслано власнику магазину в Telegram. Очікуй підтвердження телефоном.';
+      els.form.hidden = true; els.result.hidden = false;
+      state.cart = {}; saveCart(); renderCart();
+    } catch (error) {
+      els.orderText.textContent = text;
+      $('#orderResultTitle').textContent = 'Не вдалося надіслати автоматично';
+      $('#resultText').textContent = 'Telegram поки не підтвердив отримання. Скопіюй замовлення нижче та надішли продавцю вручну. Кошик збережено.';
+      els.form.hidden = true; els.result.hidden = false;
+      showToast('Помилка надсилання в Telegram');
+    } finally {
+      button.disabled = false;
+      button.innerHTML = originalButtonText;
     }
   }
   async function copyOrder() {
@@ -154,14 +189,17 @@
   function escapeAttr(value) { return escapeHtml(value); }
   function setupContact() {
     const link = $('#contactLink'); const details = $('#contactDetails');
-    if (config.email) { link.href = `mailto:${config.email}`; link.textContent = 'Написати на email ↗'; }
-    else if (config.whatsapp) { link.href = `https://wa.me/${String(config.whatsapp).replace(/\D/g,'')}`; link.target = '_blank'; link.rel = 'noopener'; link.textContent = 'Написати у WhatsApp ↗'; }
+    const telegram = String(config.telegram || '').trim().replace(/^@/, '');
+    if (telegram) { link.href = `https://t.me/${encodeURIComponent(telegram)}`; link.target = '_blank'; link.rel = 'noopener'; link.textContent = 'Написати у Telegram ↗'; }
+    else if (config.email) { link.href = `mailto:${config.email}`; link.textContent = 'Написати на email ↗'; }
+    else if (config.phone) { link.href = `tel:${String(config.phone).replace(/[^+0-9]/g, '')}`; link.textContent = 'Зателефонувати ↗'; }
     else { link.href = '#catalog'; link.textContent = 'Переглянути каталог ↗'; }
     const parts = [];
     if (config.phone) parts.push(config.phone);
+    if (telegram) parts.push('Telegram');
     if (config.email) parts.push(config.email);
     if (config.instagram) parts.push('Instagram');
-    details.textContent = parts.length ? parts.join(' · ') : 'Додай телефон, email або Instagram у файлі store-config.js.';
+    details.textContent = parts.length ? parts.join(' · ') : 'Додай Telegram, телефон, email або Instagram у файлі store-config.js.';
   }
 
   els.filters.addEventListener('click', event => {

@@ -124,15 +124,16 @@
     <div class="modal-card">
       <div class="modal-header"><div><p class="eyebrow">ЩЕ ТРІШКИ — І ГОТОВО</p><h2 id="checkoutTitle">Оформлення <em>замовлення</em></h2></div><button class="icon-button" id="closeCheckout" type="button" aria-label="Закрити">×</button></div>
       <form id="checkoutForm" class="checkout-form">
-        <label>Твоє ім’я<input name="name" type="text" placeholder="Як до тебе звертатися?" required maxlength="80"></label>
-        <label>Номер телефону<input name="phone" type="tel" placeholder="+380 __ ___ __ __" required maxlength="30"></label>
+        <label>Твоє ім’я<input name="name" type="text" placeholder="Як до тебе звертатися?" required maxlength="80" autocomplete="name"></label>
+        <label>Номер телефону<input name="phone" type="tel" placeholder="+380 __ ___ __ __" required maxlength="30" autocomplete="tel"></label>
         <div class="form-row"><label>Місто<input name="city" type="text" placeholder="Місто" required maxlength="80"></label><label>Доставка<select name="delivery"><option>Нова пошта</option><option>Укрпошта</option><option>Самовивіз / домовимось</option></select></label></div>
         <label>Відділення або адреса<input name="address" type="text" placeholder="Номер відділення / адреса" maxlength="140"></label>
         <label>Коментар<textarea name="comment" rows="2" placeholder="Розмір, побажання або питання" maxlength="500"></textarea></label>
-        <div class="form-hint">Надсилаючи замовлення, ти погоджуєшся, що магазин зв’яжеться з тобою для підтвердження деталей.</div>
-        <button class="button button-dark button-full" type="submit">Підготувати замовлення <span>↗</span></button>
+        <label class="honeypot" aria-hidden="true">Не заповнюй це поле<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+        <div class="form-hint">Надсилаючи замовлення, ти погоджуєшся, що магазин отримає твої контактні дані в Telegram і зв’яжеться з тобою для підтвердження деталей.</div>
+        <button class="button button-dark button-full" id="submitOrderButton" type="submit">Надіслати замовлення <span>↗</span></button>
       </form>
-      <div class="order-result" id="orderResult" hidden><div class="result-icon">✓</div><h3>Замовлення підготовлено!</h3><p id="resultText">Скопіюй його та надішли магазину.</p><pre id="orderText"></pre><button class="button button-dark button-full" id="copyOrder" type="button">Скопіювати замовлення</button><button class="text-button result-back" id="backToForm" type="button">Повернутися до форми</button></div>
+      <div class="order-result" id="orderResult" hidden><div class="result-icon">✓</div><h3 id="orderResultTitle">Замовлення відправлено!</h3><p id="resultText">Магазин отримав твоє замовлення в Telegram.</p><pre id="orderText"></pre><button class="button button-dark button-full" id="copyOrder" type="button">Скопіювати замовлення</button><button class="text-button result-back" id="backToForm" type="button">Повернутися до форми</button></div>
     </div>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
